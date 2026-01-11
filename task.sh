@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Создаём структуру проекта task с вложенными директориями
+# создаём каталог task с вложенными директориями
 mkdir -p task/dir1 task/dir2 task/dir3/dir4
 
 # изменяем текущую директорию на task
@@ -22,23 +22,31 @@ ls dir2 > dir2/list.txt
 # копируем содержимое каталога task/dir2 в каталог task/dir3/dir4
 cp -r dir2/. dir3/dir4/
 
-# записываем в task/dir1/summary.txt список файлов с расширением *.txt находящихся в task, включая поддиректории
-find . -name "*.txt" | sort > dir1/summary.txt
+# записываем в task/dir1/summary.txt список файлов с расширением *.txt
+# согласно замечанию ревьюера, сортировка здесь НЕ требуется
+find . -name "*.txt" > dir1/summary.txt
 
-# выводим содержимое файла task/dir1/summary.txt
-cat dir1/summary.txt
+# дописываем в task/dir1/summary.txt содержимое task/dir2/list.txt
+cat dir2/list.txt >> dir1/summary.txt
 
-# выводим содержимое файла task/dir2/list.txt
-cat dir2/list.txt
+# определяем переменную окружения NAME со значением "Всем студентам"
+export NAME="Всем студентам"
 
-# выполняем скрипт task/dir2/hello.sh с аргументом "Всем студентам"
-./dir2/hello.sh "Всем студентам"
+# запускаем task/dir2/hello.sh с переменной NAME
+# вывод скрипта дописываем в файл task/dir1/summary.txt
+./dir2/hello.sh "$NAME" >> dir1/summary.txt
 
-# выводим содержимое файла task/dir1/summary.txt
-cat dir1/summary.txt
+# перемещаем с переименованием task/dir1/summary.txt в task/Практическое задание
+mv dir1/summary.txt "Практическое задание"
 
-# переходим в родительскую директорию
+# выводим на консоль содержимое файла task/Практическое задание
+echo "--- Содержимое файла Практическое задание ---"
+cat "Практическое задание"
+
+# ищем строки со словом "dir" и отсортировываем их
+echo "--- Результат поиска grep и сортировки ---"
+grep "dir" "Практическое задание" | sort
+
+# возвращаемся в родительскую директорию и удаляем task
 cd ..
-
-# удаляем каталог task со всем содержимым
 rm -rf task
