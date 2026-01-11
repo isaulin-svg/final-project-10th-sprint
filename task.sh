@@ -23,7 +23,7 @@ ls dir2 > dir2/list.txt
 cp -r dir2/. dir3/dir4/
 
 # записываем в task/dir1/summary.txt список файлов с расширением *.txt находящихся в task, включая поддиректории
-find . -name "*.txt" | sort -r > dir1/summary.txt
+find . -name "*.txt" | sort > dir1/summary.txt
 
 # выводим содержимое файла task/dir1/summary.txt
 cat dir1/summary.txt
