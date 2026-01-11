@@ -1,39 +1,44 @@
 #!/bin/bash
 
-# 1. Создаём структуру директорий
+# Создаём структуру проекта task с вложенными директориями
 mkdir -p task/dir1 task/dir2 task/dir3/dir4
+
+# изменяем текущую директорию на task
 cd task
 
-# 2. Создаём файлы
+# создаём пустой файл task/dir2/empty
 touch dir2/empty
+
+# создаём файл task/dir2/hello.sh с содержанием
 echo '#!/bin/bash' > dir2/hello.sh
 echo 'echo "$1, привет!"' >> dir2/hello.sh
+
+# устанавливаем для task/dir2/hello.sh права rwxrw-r--
 chmod 764 dir2/hello.sh
 
-# 3. Формируем список файлов (имена)
+# сохраняем список файлов task/dir2 в task/dir2/list.txt
 ls dir2 > dir2/list.txt
 
-# 4. Копируем содержимое
+# копируем содержимое каталога task/dir2 в каталог task/dir3/dir4
 cp -r dir2/. dir3/dir4/
 
-# 5. Находим все .txt файлы и сохраняем ПУТИ к ним
-find . -name "*.txt" > dir1/summary.txt
+# записываем в task/dir1/summary.txt список файлов с расширением *.txt находящихся в task, включая поддиректории
+find . -name "*.txt" | sort > dir1/summary.txt
 
-# --- ВЫВОД В КОНСОЛЬ (согласно твоему заданию) ---
-
-# Вывод путей (блок 1)
+# выводим содержимое файла task/dir1/summary.txt
 cat dir1/summary.txt
 
-# Вывод имен файлов из dir2 (блок 2)
+# выводим содержимое файла task/dir2/list.txt
 cat dir2/list.txt
 
-# Приветствие
+# выполняем скрипт task/dir2/hello.sh с аргументом "Всем студентам"
 ./dir2/hello.sh "Всем студентам"
 
-# Вывод путей еще раз (блок 3)
-# Примечание: судя по твоему списку, в конце снова должны быть пути
+# выводим содержимое файла task/dir1/summary.txt
 cat dir1/summary.txt
 
-# Уборка
+# переходим в родительскую директорию
 cd ..
+
+# удаляем каталог task со всем содержимым
 rm -rf task
